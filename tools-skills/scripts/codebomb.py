@@ -623,7 +623,7 @@ def mermaid_label(value: str) -> str:
     return value.replace('"', '\\"').replace("|", "/")
 
 
-def component_diagram(index: CodeIndex, scope: str = "com.cmb.server") -> dict[str, Any]:
+def component_diagram(index: CodeIndex, scope: str = "com.example.shop") -> dict[str, Any]:
     candidates = {
         class_info.qualified_name: class_info
         for class_info in index.classes.values()
@@ -709,7 +709,7 @@ def serve(index: CodeIndex) -> None:
         return class_diagram(index, target, max_classes)
 
     @mcp.tool(name="codebomb.component_diagram")
-    def mcp_component_diagram(scope: str = "com.cmb.server") -> dict[str, Any]:
+    def mcp_component_diagram(scope: str = "com.example.shop") -> dict[str, Any]:
         """Return a Mermaid component call diagram grouped by package area."""
         return component_diagram(index, scope)
 

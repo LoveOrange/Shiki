@@ -11,11 +11,11 @@ from pathlib import Path
 
 
 DEFAULT_CALLS = [
-    ("sequence_audit", "codebomb.sequence_diagram", {"entry": "POST /api/audit/evaluate", "max_depth": 3}),
-    ("sequence_engine", "codebomb.sequence_diagram", {"entry": "POST /api/engine/evaluate", "max_depth": 3}),
-    ("class_audit_controller", "codebomb.class_diagram", {"target": "AuditController", "max_classes": 20}),
-    ("class_audit_engine_impl", "codebomb.class_diagram", {"target": "AuditEngineImpl", "max_classes": 20}),
-    ("component_server", "codebomb.component_diagram", {"scope": "com.cmb.server"}),
+    ("sequence_create_order", "codebomb.sequence_diagram", {"entry": "POST /api/v1/orders", "max_depth": 3}),
+    ("sequence_get_order", "codebomb.sequence_diagram", {"entry": "GET /api/v1/orders/{orderId}", "max_depth": 3}),
+    ("class_order_controller", "codebomb.class_diagram", {"target": "OrderController", "max_classes": 20}),
+    ("class_order_service_impl", "codebomb.class_diagram", {"target": "OrderServiceImpl", "max_classes": 20}),
+    ("component_shop", "codebomb.component_diagram", {"scope": "com.example.shop"}),
 ]
 
 
